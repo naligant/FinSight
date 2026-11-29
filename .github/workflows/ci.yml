@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Type check
+        run: mypy
+      - name: Unit tests
+        run: pytest
+      - name: dbt build (DuckDB)
+        working-directory: transform
+        env:
+          DBT_PROFILES_DIR: .
+        run: dbt build --target duckdb
+
+  # Turn on by setting the repository variable TF_PLAN_ENABLED to "true"
+  # and storing AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY as Actions secrets.
+  terraform:
+    if: github.event_name == 'pull_request' && vars.TF_PLAN_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform plan (dev)
+        working-directory: infra
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-1
+        run: |
+          terraform init -input=false
+          terraform plan -var-file=environments/dev.tfvars -input=false

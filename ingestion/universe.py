@@ -1,0 +1,67 @@
+"""Ticker universe and the macro series the batch jobs are meant to pull.
+
+The list stays near 50 names. The work is incremental loads and backfills,
+not coverage.
+"""
+
+# Some vendors use BRK.B instead of BRK-B. Map that in the prices extractor.
+TICKERS: tuple[str, ...] = (
+    "AAPL",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "NVDA",
+    "META",
+    "BRK-B",
+    "LLY",
+    "AVGO",
+    "TSLA",
+    "JPM",
+    "UNH",
+    "V",
+    "XOM",
+    "MA",
+    "JNJ",
+    "COST",
+    "HD",
+    "PG",
+    "NFLX",
+    "BAC",
+    "ABBV",
+    "CRM",
+    "KO",
+    "CVX",
+    "WMT",
+    "AMD",
+    "PEP",
+    "MRK",
+    "TMO",
+    "LIN",
+    "ACN",
+    "CSCO",
+    "MCD",
+    "ABT",
+    "WFC",
+    "DIS",
+    "PM",
+    "IBM",
+    "GE",
+    "CAT",
+    "NOW",
+    "INTU",
+    "GS",
+    "AXP",
+    "TXN",
+    "BKNG",
+    "QCOM",
+    "AMAT",
+    "ISRG",
+)
+
+# FRED series id -> column name used downstream.
+FRED_SERIES: dict[str, str] = {
+    "CPIAUCSL": "cpi",
+    "FEDFUNDS": "fed_funds_rate",
+    "DGS10": "treasury_10y",
+    "UNRATE": "unemployment",
+}

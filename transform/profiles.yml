@@ -1,0 +1,11 @@
+# Local profile. No secrets. Snowflake lives in profiles.yml.example.
+# Run from this directory: DBT_PROFILES_DIR=. dbt build --target duckdb
+
+finsight:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: target/finsight.duckdb
+      schema: main
+      threads: 4

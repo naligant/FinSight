@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: One row per ticker.
+    columns:
+      - name: ticker
+        tests: [unique, not_null]
+  - name: fct_price_history
+    description: One row per ticker and session.
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: ticker
+      - name: trade_date
+        tests: [not_null]
+      - name: close
+        tests: [not_null]
+  - name: fct_macro_calendar
+    description: One row per series and observation date.
+    columns:
+      - name: series_id
+        tests: [not_null]
+      - name: observation_date
+        tests: [not_null]
+  - name: fct_fundamentals
+    description: One row per ticker and fiscal period, as filed.
+    columns:
+      - name: ticker
+        tests: [not_null]
+      - name: fiscal_year
+        tests: [not_null]
+      - name: fiscal_period
+        tests: [not_null]
+      - name: filed_date
+        tests: [not_null]
+  - name: fct_company_day
+    description: >
+      Point-in-time feature grain. A row for ticker T on day D may use prices,
+      macro prints, and filings that were public on D, and nothing later.
+    columns:
+      - name: ticker
+        tests: [not_null]
+      - name: trade_date
+        tests: [not_null]

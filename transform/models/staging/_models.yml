@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_edgar_filings
+    description: One row per 10-K or 10-Q submission.
+    columns:
+      - name: accession_number
+        tests: [unique, not_null]
+      - name: ticker
+        tests: [not_null]
+      - name: form_type
+        tests:
+          - accepted_values:
+              values: ["10-K", "10-Q"]
+  - name: stg_edgar_facts
+    description: One row per reported XBRL fact.
+    columns:
+      - name: ticker
+        tests: [not_null]
+      - name: concept
+        tests: [not_null]
+  - name: stg_fred_observations
+    description: One row per series and observation date.
+    columns:
+      - name: series_id
+        tests: [not_null]
+      - name: observation_date
+        tests: [not_null]
+  - name: stg_prices_daily
+    description: One row per ticker and session.
+    columns:
+      - name: ticker
+        tests: [not_null]
+      - name: trade_date
+        tests: [not_null]
+      - name: close
+        tests: [not_null]

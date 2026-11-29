@@ -1,0 +1,18 @@
+-- Filing chunk store for the Q&A assistant.
+-- Apply this after EMBEDDING_MODEL is chosen. The vector dimension must match that model.
+--
+-- CREATE TABLE filing_chunks (
+--     id bigserial PRIMARY KEY,
+--     ticker text NOT NULL,
+--     form_type text NOT NULL,
+--     fiscal_year integer NOT NULL,
+--     section text NOT NULL,
+--     content text NOT NULL,
+--     token_count integer NOT NULL,
+--     embedding vector(1536)
+-- );
+--
+-- CREATE INDEX filing_chunks_embedding_idx
+--     ON filing_chunks USING hnsw (embedding vector_cosine_ops);
+--
+-- A keyword index for the BM25 half of hybrid search is still to be chosen.

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "aapl-risk-factors-latest-10k",
+    "ticker": "AAPL",
+    "form": "10-K",
+    "fiscal_year": null,
+    "question": "What new risk factors did Apple add in its latest 10-K?",
+    "expected_sections": ["Item 1A"],
+    "expected_answer_notes": "Replace with a hand-checked answer before this row gates CI."
+  },
+  {
+    "id": "msft-mda-revenue-drivers",
+    "ticker": "MSFT",
+    "form": "10-K",
+    "fiscal_year": null,
+    "question": "What does Microsoft cite as the main drivers of revenue growth in its latest 10-K?",
+    "expected_sections": ["Item 7"],
+    "expected_answer_notes": "Replace with a hand-checked answer before this row gates CI."
+  }
+]

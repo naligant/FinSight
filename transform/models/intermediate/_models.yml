@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_company_filings
+    description: One row per filing, ready for section parsing and the company-day fact.
+    columns:
+      - name: accession_number
+        tests: [unique, not_null]
+      - name: ticker
+        tests: [not_null]

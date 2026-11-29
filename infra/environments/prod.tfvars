@@ -1,0 +1,5 @@
+project            = "finsight"
+environment        = "prod"
+aws_region         = "us-east-1"
+monthly_budget_usd = "50"
+alert_email        = "you@example.com"
